@@ -1,0 +1,17 @@
+@startuml
+actor Member
+participant "Library System" as System
+participant Book
+participant Loan
+
+Member -> System: borrowBook(book)
+System -> Book: isAvailable()
+Book --> System: true / false
+alt Book available
+  System -> Loan: create(member, book)
+  Loan --> System: loan details
+  System --> Member: Show due date
+else Book not available
+  System --> Member: Show error message
+end
+@enduml

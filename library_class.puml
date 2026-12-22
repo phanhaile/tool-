@@ -1,0 +1,19 @@
+@startuml
+class Book {
+  -isbn: String
+  -title: String
+  +isAvailable(): boolean
+}
+class Member {
+  -memberId: String
+  -name: String
+  +borrowBook(book: Book): Loan
+}
+class Loan {
+  -loanDate: LocalDate
+  -dueDate: LocalDate
+  +closeLoan(): void
+}
+Member "1" -- "0..*" Loan
+Book "1" -- "0..*" Loan
+@enduml
