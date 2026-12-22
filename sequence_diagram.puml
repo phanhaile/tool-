@@ -1,0 +1,23 @@
+@startuml
+actor User
+participant "Login Page" as UI
+participant "Authentication Controller" as Controller
+participant "User Service" as Service
+database "Database" as DB
+
+User -> UI: Enter username and password
+UI -> Controller: login(username, password)
+Controller -> Service: authenticate(username, password)
+Service -> DB: findUser(username)
+DB --> Service: User details
+
+alt Valid credentials
+  Service --> Controller: Authentication successful
+  Controller --> UI: Login success
+  UI --> User: Display dashboard
+else Invalid credentials
+  Service --> Controller: Authentication failed
+  Controller --> UI: Login error
+  UI --> User: Display error message
+end
+@enduml
